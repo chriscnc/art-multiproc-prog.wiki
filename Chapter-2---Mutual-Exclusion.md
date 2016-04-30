@@ -14,8 +14,8 @@ Some classical mutual exclusion algorithms that work by reading and writing shar
 - _**Filter lock**_ - a generalization of the Peterson lock to _n_ threads.
 
 # Fairness
-The starvation-freedom property guarantees that every thread that calls lock() eventually enters the critical section, but it makes no guarantees about how long this may take.
-- The lock() method can be split into two sections of code (with corresponding execution intervals)
+The starvation-freedom property guarantees that every thread that calls `lock()` eventually enters the critical section, but it makes no guarantees about how long this may take.
+- The `lock()` method can be split into two sections of code (with corresponding execution intervals)
  - A _doorway_ section, whose execution consists of a bounded number of steps
  - A _waiting_ section, whose execution interval may take an unbounded number of steps
 - The requirement that the doorway section always finish in a bounded number of step is a strong requirement called the _bounded wait-free_ progress property.
