@@ -9,3 +9,9 @@
  - _**Blocking**_ - where the delay of any one thread can delay others.
  - _**Non-Blocking**_ - where the delay of a thread cannot delay the others.
 
+## Concurrency and Correctness
+- It follows from Amdahl's Law that concurrent objects whose methods hold exclusive locks, and therefore effectively execute one after the other, are less desirable than ones wit finer-grained locking or no locks at all.
+- We therefore need a way to specify the behavior of concurrent objects, and to reason about their implementations, without relying on method-level locking.
+- It is easier to reason about concurrent objects if we can map their concurrent executions to sequential ones, and limit our reasoning to these sequential executions.
+
+## Sequential Objects
