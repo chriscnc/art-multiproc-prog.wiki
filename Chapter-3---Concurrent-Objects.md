@@ -31,7 +31,7 @@
 - _**Principle 3.3.2**_ - Method calls separated by a period of quiescence should appear to take effect in their real-time order.
  - Example - suppose A and B concurrently enqueue _x_ and _y_ in a FIFO queue. The queue becomes quiescent, and then C enqueues _z_. We may not be able to predict the relative order of _x_ and _y_ in the queue, but we know they are ahead of _z_.
 - Together, Principles 3.3.1 and 3.3.2 define a correctness property called _quiescent consistency_. Informally, it says that any time an object becomes quiescent, then the execution so far is equivalent to some sequential execution of the completed calls.
-- Example - A quiescently-consistent shared counter would return numbers, not necessarily in the order of the getAndIncrement() requests, but always without duplicating or omitting a number. In other words, a quiescently consistent counter is an _index distribution_ mechanism, useful as a "loop counter" in programs that do not care about the order in which indexes are issued.
+- Example - A quiescently-consistent shared counter would return numbers, not necessarily in the order of the `getAndIncrement()` requests, but always without duplicating or omitting a number. In other words, a quiescently consistent counter is an _index distribution_ mechanism, useful as a "loop counter" in programs that do not care about the order in which indexes are issued.
 - Quiescent consistency does not limit concurrency, i.e. it does not require one method call to block waiting for another to complete.
 - A method is _total_ if it is defined for every object state; otherwise it is _partial_.
 - In any concurrent execution, for any pending invocation of a total method, there exists a quiescently consistent reponse.
