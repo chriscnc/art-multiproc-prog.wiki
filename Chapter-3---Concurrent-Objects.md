@@ -43,6 +43,11 @@
 - _**Principal 3.4.1**_ - Method calls should appear to take effect in program order. This principal ensures that purely sequential computations behave the way we would expect.
 - Together, Principles 3.3.1 and 3.3.4 define a correctness property called _sequential consistency_, which is widely used in the literature on multiprocessor synchronization.
 - Sequential consistency require that method calls act as if they occurred in a sequential order consistent with program order. That is, in any concurrent execution, there is a way to order the method calls sequentially so that they...
- 1. are consistent with program order, and
- 2. meet the object's sequential specification.
+ - (1) are consistent with program order, and
+ - (2) meet the object's sequential specification.
  - There may be more that one order satisfying this condition.
+- Sequential consistency and quiescent consistency are _incomparable_: there exist sequentially consistent executions that are not quiescently consistent, and vice versa. Quiescent consistency does not necessarily preserve program order, and sequential consistency is unaffected by quiescent periods.
+- In most modern multiprocessor architectures, memory reads and writes are not sequentially consistent: they can be typically reordered in complex ways.
+- Architectures provide special instructions (usually called _memory barriers_ or _fences_) that instruct the processor to propagate updates to and from memory as needed, to ensure that reads and writes interact correctly.
+- Sequential consistency, like quiescent consistency, is nonblocking: any pending call to a total method can always be completed.
+- Sequential consistency is *not* compositionally consistent.
