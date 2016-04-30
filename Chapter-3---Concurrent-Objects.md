@@ -24,3 +24,8 @@
 - For concurrent objects, overlapping method calls may be in progress at every instant, so the object may never be between method calls.
 
 ## Quiescent Consistency
+- A _method call_ is the interval that starts with an _invocation_ event and ends with a _response_ event.
+- A method call is _pending_ if its call event has occurred, but not its response event.
+- An object is _quiescent_ if it has no pending method calls.
+- _**Principle 3.3.2**_ - Method calls separated by a period of quiescence should appear to take effect in their real-time order.
+ - Example - suppose A and B concurrently enqueue _x_ and _y_ in a FIFO queue. The queue becomes quiescent, and then C enqueues _z_. We may not be able to predict the relative order of _x_ and _y_ in the queue, but we know they are ahead of _z_.
