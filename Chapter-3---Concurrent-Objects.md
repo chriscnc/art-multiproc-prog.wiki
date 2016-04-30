@@ -15,3 +15,12 @@
 - It is easier to reason about concurrent objects if we can map their concurrent executions to sequential ones, and limit our reasoning to these sequential executions.
 
 ## Sequential Objects
+- The use of pre/post conditions on and objects methods is called a _sequential specification_.
+- A vast number of of potential interactions among methods can be characterized succinctly by the side effects on the object state.
+- Makes perfect in a sequential model of computation where a single thread manipulates a collection of objects.
+- For objects shared by multiple threads, this type of specification falls apart.
+- When method call overlap in time, it no longer makes sense to talk about their order.
+- In single threaded programs, an objects must assume a meaningful state only between method calls.
+- For concurrent objects, overlapping method calls may be in progress at every instant, so the object may never be between method calls.
+
+## Quiescent Consistency
