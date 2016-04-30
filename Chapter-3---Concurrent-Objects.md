@@ -57,3 +57,14 @@
 - Replacing the requirement that method calls appear to happen in program order with a stronger restriction we get...
 - _**Principal**_ 3.5.1 - Each method call should appear to take effect instantaneously at some moment between its invocation and response. This property states that the real-time behavior of method calls must be preserved. This correctness property is called _linearizability_.
 - Every linearizable execution is sequentially consistent, but not vice versa.
+
+### Linearization Points
+- The usual way to show that a concurrent object implementation is linearizable is to identify for each method a _linearization_ point where the method takes effect.
+- For lock-based implementations, each method's critical section can serve as its linearization point.
+- For implementations that do not use locking, the linearization poitn is typically a single step where the effects of the method call become visible to other method calls.
+
+### Remarks
+- Sequential consistency is a good way to describe standalone systems, such as hardware memories, where composition is not an issue.
+- Linearizability, by contrast, is a good way to describe components of large systems, where components must be implemented and verified independently.
+- The techniques used to implement concurrent objects, are all linearizable.
+- Linearization does not limit concurrency, that is, is nonblocking.
