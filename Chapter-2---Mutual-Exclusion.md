@@ -22,3 +22,13 @@ The starvation-freedom property guarantees that every thread that calls lock() e
 
 **Definition (fairness)** - A lock is _first-come-first-served_ if, whenever, thread A finishes its doorway before thread B starts its doorway, then A cannot be overtaken by B.
 
+# Lamport's Bakery Algorithm
+- Maintains the _first-come-first-served_ property by using a distributed version of the number-despensing machines often found in bakeries. 
+- Each thread takes a number in the doorway, and then waits until no thread with an earlier number is trying to enter it.
+
+# Lower Bounds on the Number of Locations
+- The Bakery lock is succinct, elegant, and fair. So why is it not consider practical?
+- The principal drawback is the need to read and write _n_ distinct locations, where _n_ (which may be very large) is the maximum number of concurrent threads.
+- Is there a clever Lock algorithm based on reading and writing memory that avoids this overhead? No.
+- Any deadlock-free Lock algorithm requires allocating and then reading or writing at least _n_ distinct location in the worst case.
+- The result is important in that it motivates us to add to our multiprocessor machines, synchronization operations stronger than read-write, and use them as the basis of our mutual exclusion algorithms.
