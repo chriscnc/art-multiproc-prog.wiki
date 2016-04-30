@@ -37,3 +37,12 @@
 - In any concurrent execution, for any pending invocation of a total method, there exists a quiescently consistent reponse.
 - Quiescent consistency is a _nonblocking_ correctness condition.
 - A correctness property _**P**_ is _compositional_ if, whenever each object in the system satisfies _**P**_, the system as a whole satisfies _**P**_.
+
+## Sequential Consistency
+- The order in which a single thread issues method calls is called its _program order_. (Method calls by different threads are unrelated by program order).
+- _**Principal 3.4.1**_ - Method calls should appear to take effect in program order. This principal ensures that purely sequential computations behave the way we would expect.
+- Together, Principles 3.3.1 and 3.3.4 define a correctness property called _sequential consistency_, which is widely used in the literature on multiprocessor synchronization.
+- Sequential consistency require that method calls act as if they occurred in a sequential order consistent with program order. That is, in any concurrent execution, there is a way to order the method calls sequentially so that they...
+ 1. are consistent with program order, and
+ 2. meet the object's sequential specification.
+ - There may be more that one order satisfying this condition.
