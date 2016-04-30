@@ -50,4 +50,10 @@
 - In most modern multiprocessor architectures, memory reads and writes are not sequentially consistent: they can be typically reordered in complex ways.
 - Architectures provide special instructions (usually called _memory barriers_ or _fences_) that instruct the processor to propagate updates to and from memory as needed, to ensure that reads and writes interact correctly.
 - Sequential consistency, like quiescent consistency, is nonblocking: any pending call to a total method can always be completed.
-- Sequential consistency is *not* compositionally consistent.
+- Sequential consistency is *not* compositionally consistent. Example and proof on page 54.
+
+## Linearizability
+- The principal drawback of sequential consistency is that it is not compositional: the result of composing sequentially consistent components is not itself necessarily sequentially consistent.
+- Replacing the requirement that method calls appear to happen in program order with a stronger restriction we get...
+- _**Principal**_ 3.5.1 - Each method call should appear to take effect instantaneously at some moment between its invocation and response. This property states that the real-time behavior of method calls must be preserved. This correctness property is called _linearizability_.
+- Every linearizable execution is sequentially consistent, but not vice versa.
