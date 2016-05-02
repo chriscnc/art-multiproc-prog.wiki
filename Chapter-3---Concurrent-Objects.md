@@ -52,6 +52,8 @@
 - Sequential consistency, like quiescent consistency, is nonblocking: any pending call to a total method can always be completed.
 - Sequential consistency is *not* compositionally consistent. Example and proof on page 54.
 
+From "Java Concurrency in Practice", sequential consistency is a memory model in which we imagine that there is a single order in which operations occur in a program regardless of what processor they execute on, and that each read of a variable will see the last write in the execution order to that variable by any processor.
+
 ## Linearizability
 - The principal drawback of sequential consistency is that it is not compositional: the result of composing sequentially consistent components is not itself necessarily sequentially consistent.
 - Replacing the requirement that method calls appear to happen in program order with a stronger restriction we get...
