@@ -18,6 +18,7 @@
 - Any class that implements _consensus_ in a wait-free_ manner a called a _consensus protocol_.
 - Is a particular class of objects powerful enough to solve the consensus problem?
  - Assumption 1: If the system can provide one object of this class, it can probably provide more
- - Assumption 2: Any modern system can provide a generous amount of read-write memory for bookkepping
- - Definition 5.1.1: A class _C_ _solves_ _n_-thread consensus if there exist a consensu protocol using any number of objects of class _C_ and any number of atomic registers.
- - Dfinition 5.1.2: The _consensus number_ of a class _C_
+ - Assumption 2: Any modern system can provide a generous amount of read-write memory for bookkeeping
+ - Definition 5.1.1: A class _C_ _solves_ _n_-thread consensus if there exist a consensus protocol using any number of objects of class _C_ and any number of atomic registers.
+ - Definition 5.1.2: The _consensus number_ of a class _C_ is the largest _n_ for which that class solves _n_-thread consensus. If no largest _n_ exists, we say the consensus number of the class is _infinite_
+ - Corollary 5.1.1: Suppose one can implement an object of class _C_ from one of more objects of class _D_, together with some number of atomic registers. If class _C_ solves _n_-consensus, then so does class _D_.
