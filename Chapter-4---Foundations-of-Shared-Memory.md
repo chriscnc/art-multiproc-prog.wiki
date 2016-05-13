@@ -25,3 +25,7 @@
 - A MRSW register implementation is _regular_ if:
  - A regular register is safe, so any `read()` call that does not overlap a `write()` call returns the most recently written value.
  - Suppose a `read()` call overlaps one or more `write()` calls. Let _v<sup>0</sup>_ be the value written by the latest preceding `write()` call, and let _v<sup>1</sup>_,...,_v<sup>k</sup>_ be the sequence of values written by overlapping `write()` calls. The `read()` call may return any of the _v<sup>i</sup>_, for any _i_ in the range 0..._k_.
+- The following conditions provide a precise statement of what it means for a register to be regular.
+ - First, no read call returns a value from the future: it is never the case that _R<sup>i</sup>_ -> _W<sup>i</sup>_
+ - Second, no read call returns a value from the distant past, that is , one that precedes the most recently written overlapping value: it is never the case that for some _j_, _W<sup>i</sup>_ -> _W<sup>j</sup>_ -> _R<sup>i</sup>_
+- An atomic register satisfies one additional condition: if _R<sup>i</sup>_ -> _R<sup>j</sup>_ then _i <= j_, an earlier read cannot return a value later than that returned by a later read.
