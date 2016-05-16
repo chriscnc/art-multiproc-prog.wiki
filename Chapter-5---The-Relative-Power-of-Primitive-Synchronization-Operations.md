@@ -42,3 +42,9 @@ In the context of binary consensus (i.e., inputs 0 or 1)
  - It is bivalent, and
  - if any thread moves, the protocol state becomes univalent.
 - _Lemma 5.1.3._ Every wait-free consensus protocol has a critical state.
+
+## Atomic Registers
+- Can we solve consensus using atomic registers?  Answer: No.
+- _**Theorem 5.2.1.**_ Atomic registers have consensus number 1.
+- _**Corollary 5.2.1.**_ It is impossible to construct a wait-free implementation of any object with consensus number greater than 1 using atomic registers.
+- All this means... if we want to implement lock-free concurrent data structures on modern multiprocessors, our hardware must provide primitive synchronization operations other than loads and stores (reads-writes).
