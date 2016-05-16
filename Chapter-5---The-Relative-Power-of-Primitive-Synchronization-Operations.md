@@ -22,3 +22,23 @@
  - Definition 5.1.1: A class _C_ _solves_ _n_-thread consensus if there exist a consensus protocol using any number of objects of class _C_ and any number of atomic registers.
  - Definition 5.1.2: The _consensus number_ of a class _C_ is the largest _n_ for which that class solves _n_-thread consensus. If no largest _n_ exists, we say the consensus number of the class is _infinite_
  - Corollary 5.1.1: Suppose one can implement an object of class _C_ from one of more objects of class _D_, together with some number of atomic registers. If class _C_ solves _n_-consensus, then so does class _D_.
+
+### States and Valence
+In the context of binary consensus (i.e., inputs 0 or 1)
+- Each thread makes moves until it decides on a value.
+- A _move_ is a method call to a shared object.
+- A _protocol state_ consists of the states of the threads and the shared objects.
+- An _initial state_ is a protocol state before any thread has moved.
+- A _final state_ is a protocol state after all threads have finished.
+- The _decision value_ of any final state is the value decided by all threads in that state.
+- A wait-free protocol's set of possible states forms a tree, where each node represents a possible protocol state, and each edge represents a possible move by some thread.
+- Because the protocol is wait-free, the tree must be finite.
+- A protocol state is _bivalent_ if the decision value is not yet fixed: there is some execution starting from that state in which the threads decide 0 , and one in which they decide 1.
+- A protocol statie is _univalent_ if the outcome is fixed.
+- _Lemma 5.1.1._ Every 2-thread consensus protocol has a bivalent initial state
+ - This means that the outcome of the protocol cannot be fixed in advance, but must depend on how `reads` and `writes` are interleaved.
+- _Lemma 5.1.2._ Every n-thread consensus protocol has a bivalent initial state.
+- A protocol state is _critical_ if:
+ - It is bivalent, and
+ - if any thread moves, the protocol state becomes univalent.
+- _Lemma 5.1.3._ Every wait-free consensus protocol has a critical state.
